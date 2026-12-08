@@ -1,0 +1,148 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8e8">
+  <title>かんじマスター｜1ねんせいの かんじ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="かんじマスター ホーム"><span class="brand-mark">漢</span><span>かんじマスター</span></a>
+    <span class="grade-pill">1ねんせい</span>
+  </header>
+  <main>
+    <section id="home-view" class="view home-view" aria-labelledby="welcome-title">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">まいにち たのしく まなぼう</p>
+          <h1 id="welcome-title">かんじマスター</h1>
+          <p class="hero-text">1ねんせいで ならう かんじを<br class="mobile-break"> ひとつずつ おぼえよう！</p>
+          <div class="hero-actions">
+            <button id="open-list" class="button button-primary">かんじを みる <span aria-hidden="true">→</span></button>
+            <button id="open-quiz" class="button button-quiz">よみかた クイズ <span aria-hidden="true">★</span></button>
+            <button id="open-stroke-quiz" class="button button-quiz">かきじゅん クイズ <span aria-hidden="true">✎</span></button>
+          </div>
+        </div>
+        <div class="hero-art"><img src="assets/mascot.png" alt="かんじを おうえんする かわいい いぬ"></div>
+      </div>
+      <div class="home-note"><span class="note-icon" aria-hidden="true">✦</span><p>ぜんぶで <strong>80</strong> の かんじが あるよ。<br>きょうは どの かんじに する？</p></div>
+      <nav class="home-tools" aria-label="まなびの メニュー">
+        <button id="open-history" class="home-tool"><span class="home-tool-icon" aria-hidden="true">📖</span><span><strong>まなびの きろく</strong><small>せいかりつや べんきょうした ひを みる</small></span><span class="home-tool-arrow" aria-hidden="true">→</span></button>
+        <button id="open-review" class="home-tool"><span class="home-tool-icon review-icon" aria-hidden="true">↻</span><span><strong>にがてを ふくしゅう</strong><small id="home-review-hint">まちがえた かんじを もういちど</small></span><span class="home-tool-arrow" aria-hidden="true">→</span></button>
+      </nav>
+    </section>
+
+    <section id="list-view" class="view list-view" aria-labelledby="list-title" hidden>
+      <div class="section-heading">
+        <button id="back-home" class="back-button" aria-label="ホームにもどる">←</button>
+        <div><p class="eyebrow">1ねんせいで ならう</p><h1 id="list-title">かんじの いちらん</h1></div>
+      </div>
+      <div class="list-summary"><span>すきな かんじを おしてね</span><span id="count-label" class="count-label">80 もじ</span></div>
+      <div id="kanji-grid" class="kanji-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="quiz-view" class="view quiz-view" aria-labelledby="quiz-title" hidden>
+      <div class="section-heading">
+        <button id="back-quiz-home" class="back-button" aria-label="ホームにもどる">←</button>
+        <div><p class="eyebrow">よみかたを えらぼう</p><h1 id="quiz-title">4たく クイズ</h1></div>
+      </div>
+      <div id="quiz-panel" class="quiz-panel">
+        <div class="quiz-progress-row"><span id="quiz-progress-label">1もんめ / 10もん</span><span id="quiz-score-label">せいかい 0</span></div>
+        <div class="quiz-progress-track"><div id="quiz-progress-bar" class="quiz-progress-bar"></div></div>
+        <p class="quiz-instruction">この かんじの よみかたは どれかな？</p>
+        <div id="quiz-kanji" class="quiz-kanji" aria-live="polite"></div>
+        <div id="quiz-choices" class="quiz-choices"></div>
+        <p id="quiz-feedback" class="quiz-feedback" role="status" aria-live="polite"></p>
+        <button id="quiz-next" class="button button-primary quiz-next" disabled>つぎへ <span aria-hidden="true">→</span></button>
+      </div>
+      <div id="quiz-result" class="quiz-result" hidden>
+        <span class="result-star" aria-hidden="true">★</span>
+        <h2>クイズ おしまい！</h2>
+        <p id="quiz-result-total" class="result-caption">10もん ちゅう</p>
+        <p id="quiz-result-score" class="quiz-result-score"></p>
+        <p class="result-caption">もん せいかい！</p>
+        <button id="quiz-restart" class="button button-primary">もういちど あそぶ <span aria-hidden="true">↻</span></button>
+      </div>
+    </section>
+
+    <section id="stroke-quiz-view" class="view quiz-view" aria-labelledby="stroke-quiz-title" hidden>
+      <div class="section-heading">
+        <button id="back-stroke-quiz-home" class="back-button" aria-label="ホームにもどる">←</button>
+        <div><p class="eyebrow">せんの じゅんばんを かんがえよう</p><h1 id="stroke-quiz-title">かきじゅん クイズ</h1></div>
+      </div>
+      <div id="stroke-quiz-panel" class="quiz-panel">
+        <div class="quiz-progress-row"><span id="stroke-progress-label">1もんめ / 10もん</span><span id="stroke-score-label">せいかい 0</span></div>
+        <div class="quiz-progress-track"><div id="stroke-progress-bar" class="quiz-progress-bar"></div></div>
+        <p class="quiz-instruction">いろいろな せんの なかから えらぼう</p>
+        <div id="stroke-kanji" class="stroke-kanji" aria-hidden="true"></div>
+        <p id="stroke-question-label" class="stroke-question-label"></p>
+        <div id="stroke-choice-grid" class="stroke-choice-grid"></div>
+        <p id="stroke-feedback" class="quiz-feedback" role="status" aria-live="polite"></p>
+        <button id="stroke-quiz-next" class="button button-primary quiz-next" disabled>つぎへ <span aria-hidden="true">→</span></button>
+      </div>
+      <div id="stroke-quiz-result" class="quiz-result" hidden>
+        <span class="result-star" aria-hidden="true">★</span>
+        <h2>クイズ おしまい！</h2>
+        <p id="stroke-result-total" class="result-caption">10もん ちゅう</p>
+        <p id="stroke-result-score" class="quiz-result-score"></p>
+        <p class="result-caption">もん せいかい！</p>
+        <button id="stroke-quiz-restart" class="button button-primary">もういちど あそぶ <span aria-hidden="true">↻</span></button>
+      </div>
+    </section>
+
+    <section id="history-view" class="view history-view" aria-labelledby="history-title" hidden>
+      <div class="section-heading">
+        <button id="back-history-home" class="back-button" aria-label="ホームにもどる">←</button>
+        <div><p class="eyebrow">じぶんの がんばりを みよう</p><h1 id="history-title">まなびの きろく</h1></div>
+      </div>
+      <p class="history-private-note">きろくは このブラウザに ほぞんされるよ。</p>
+      <div class="history-summary">
+        <article class="summary-card"><span>クイズの かいすう</span><strong id="history-session-count">0</strong><small>かい</small></article>
+        <article class="summary-card"><span>ぜんたいの せいかりつ</span><strong id="history-accuracy">--%</strong><small id="history-answer-count">まだ きろくが ないよ</small></article>
+      </div>
+      <p id="history-storage-note" class="storage-note" hidden>このブラウザでは きろくを ほぞんできません。ブラウザのせっていを かくにんしてね。</p>
+      <div class="history-section">
+        <h2>さいきんの きろく</h2>
+        <p id="history-empty" class="empty-message" hidden>クイズに ちょうせんすると、ここに きろくが のこるよ。</p>
+        <div id="history-session-list" class="history-session-list"></div>
+      </div>
+      <div class="history-section">
+        <h2>かんじごとの せいせき</h2>
+        <p class="section-hint">かんじごとの さいきん10かいの せいかりつだよ。</p>
+        <div id="history-kanji-grid" class="progress-grid"></div>
+      </div>
+    </section>
+
+    <section id="review-view" class="view review-view" aria-labelledby="review-title" hidden>
+      <div class="section-heading">
+        <button id="back-review-home" class="back-button" aria-label="ホームにもどる">←</button>
+        <div><p class="eyebrow">まちがえた かんじを もういちど</p><h1 id="review-title">にがてを ふくしゅう</h1></div>
+      </div>
+      <p class="review-intro">さいきん まちがえた かんじが ここに でるよ。3かい つづけて せいかいすると、リストから はずれるよ。</p>
+      <div class="review-actions">
+        <button id="review-reading-quiz" class="button button-primary">よみかたを ふくしゅう <span aria-hidden="true">→</span></button>
+        <button id="review-stroke-quiz" class="button button-quiz">かきじゅんを ふくしゅう <span aria-hidden="true">→</span></button>
+      </div>
+      <p id="review-empty" class="empty-message" hidden>まだ にがてな かんじは ないよ。クイズに ちょうせんしてみよう！</p>
+      <div id="review-kanji-list" class="review-kanji-list"></div>
+    </section>
+  </main>
+  <div id="detail-dialog" class="dialog" hidden>
+    <div class="dialog-backdrop" data-close-dialog></div>
+    <section class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detail-kanji">
+      <button class="dialog-close" data-close-dialog aria-label="とじる">×</button>
+      <div class="detail-main"><span id="detail-kanji" class="detail-kanji"></span><span class="detail-label">この かんじ</span></div>
+      <div class="detail-info">
+        <div class="info-row"><span class="info-icon">よ</span><div><h2>よみかた</h2><p id="detail-readings"></p></div></div>
+        <div class="info-row"><span class="info-icon">意</span><div><h2>いみ</h2><p id="detail-meaning"></p></div></div>
+        <div class="info-row"><span class="info-icon">熟</span><div><h2>ことば</h2><p id="detail-word"></p></div></div>
+        <div class="example-box"><h2>れいぶん</h2><p id="detail-example"></p></div>
+      </div>
+    </section>
+  </div>
+  <footer>かんじマスター <span>・</span> 1ねんせいの 80もじ</footer>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
